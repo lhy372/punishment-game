@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>打脸大作战</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 背景层 -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- 顶部状态栏 -->
+  <header class="top-bar">
+    <div class="coin-display">
+      <span class="coin-icon">🪙</span>
+      <span class="coin-value" id="coins-display">0</span>
+    </div>
+    <div class="stage-badge" id="stage-badge">
+      <span class="stage-label">阶段</span>
+      <span class="stage-num" id="stage-num">1</span>
+    </div>
+    <div class="theme-btn" id="theme-toggle">🌙</div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="main-content">
+    <!-- 攻击页面 -->
+    <section class="page active" id="page-attack">
+      <!-- 攻击对象选择 -->
+      <div class="target-selector">
+        <button class="selector-arrow left" id="target-prev">‹</button>
+        <div class="target-track" id="target-track"></div>
+        <button class="selector-arrow right" id="target-next">›</button>
+      </div>
+
+      <!-- NPC区域 -->
+      <div class="npc-container">
+        <div class="npc-card" id="npc-card">
+          <div class="npc-avatar-wrapper">
+            <img src="/images/jiangxirong.svg" alt="目标" class="npc-avatar" id="npc-avatar">
+            <div class="hit-flash"></div>
+            <div class="damage-number" id="damage-number"></div>
+          </div>
+          <div class="npc-info">
+            <h2 class="npc-name" id="npc-name">蒋兴荣</h2>
+            <div class="dialogue-bubble" id="dialogue-bubble">
+              <p class="dialogue-text" id="dialogue-text">你敢打我！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 统计信息 -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-label">累计打击</span>
+          <span class="stat-value" id="my-count">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">当前武器</span>
+          <span class="stat-value weapon-stat" id="weapon-stat">👊 拳头</span>
+        </div>
+      </div>
+
+      <!-- 攻击按钮 -->
+      <div class="attack-zone">
+        <button class="attack-btn" id="attack-btn">
+          <span class="attack-btn-inner">
+            <span class="attack-text">攻击</span>
+          </button>
+      </div>
+    </section>
+
+    <!-- 技能页面 -->
+    <section class="page" id="page-skills">
+      <h2 class="page-title">攻击技能</h2>
+      <div class="skills-grid">
+        <button class="skill-card active" data-mode="punch">
+          <span class="skill-icon">👊</span>
+          <span class="skill-name">拳击</span>
+          <span class="skill-damage">伤害 1</span>
+        </button>
+        <button class="skill-card" data-mode="kick">
+          <span class="skill-icon">🦶</span>
+          <span class="skill-name">踢腿</span>
+          <span class="skill-damage">伤害 2</span>
+        </button>
+        <button class="skill-card" data-mode="slap">
+          <span class="skill-icon">🖐️</span>
+          <span class="skill-name">耳光</span>
+          <span class="skill-damage">伤害 3</span>
+        </button>
+        <button class="skill-card" data-mode="hammer">
+          <span class="skill-icon">🔨</span>
+          <span class="skill-name">锤击</span>
+          <span class="skill-damage">伤害 5</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 商店页面 -->
+    <section class="page" id="page-shop">
+      <h2 class="page-title">武器商店</h2>
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-type="all">全部</button>
+        <button class="shop-tab" data-type="sword">单手剑</button>
+        <button class="shop-tab" data-type="claymore">双手剑</button>
+        <button class="shop-tab" data-type="polearm">长柄</button>
+        <button class="shop-tab" data-type="bow">弓</button>
+        <button class="shop-tab" data-type="catalyst">法器</button>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+    </section>
+
+    <!-- 成就页面 -->
+    <section class="page" id="page-achievements">
+      <h2 class="page-title">成就系统</h2>
+      <button class="claim-all-btn" id="claim-all-btn">一键领取</button>
+      <div class="achievements-list" id="achievements-list"></div>
+    </section>
+
+    <!-- 统计页面 -->
+    <section class="page" id="page-stats">
+      <h2 class="page-title">数据统计</h2>
+      <div class="stats-cards">
+        <div class="stat-card">
+          <span class="stat-card-icon">🎯</span>
+          <span class="stat-card-value" id="stat-hits">0</span>
+          <span class="stat-card-label">总打击次数</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-icon">🪙</span>
+          <span class="stat-card-value" id="stat-coins">0</span>
+          <span class="stat-card-label">累计金币</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-icon">⚔️</span>
+          <span class="stat-card-value" id="stat-weapons">1</span>
+          <span class="stat-card-label">拥有武器</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-icon">💥</span>
+          <span class="stat-card-value" id="stat-crits">0</span>
+          <span class="stat-card-label">暴击次数</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-icon">🔥</span>
+          <span class="stat-card-value" id="stat-max">0</span>
+          <span class="stat-card-label">最高伤害</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-icon">🏆</span>
+          <span class="stat-card-value" id="stat-achievements">0</span>
+          <span class="stat-card-label">解锁成就</span>
+        </div>
+      </div>
+      <canvas id="damage-chart" width="340" height="200"></canvas>
+    </section>
+
+    <!-- 排行榜页面 -->
+    <section class="page" id="page-ranking">
+      <h2 class="page-title">排行榜</h2>
+      <button class="refresh-btn" id="refresh-ranking">🔄 刷新</button>
+      <div class="ranking-list" id="ranking-list"></div>
+    </section>
+
+    <!-- 1v1对战页面 -->
+    <section class="page" id="page-battle">
+      <h2 class="page-title">1v1 对战</h2>
+
+      <!-- 战斗状态栏 -->
+      <div class="battle-status-bar">
+        <div class="combo-display" id="combo-display">
+          <span class="combo-label">连击</span>
+          <span class="combo-count" id="combo-count">0</span>
+        </div>
+        <div class="turn-display" id="turn-display">回合 1</div>
+        <div class="streak-display" id="streak-display">
+          <span class="streak-label">连胜</span>
+          <span class="streak-count" id="streak-count">0</span>
+        </div>
+      </div>
+
+      <!-- 战斗场景 -->
+      <div class="battle-arena">
+        <!-- 敌方区域 -->
+        <div class="fighter-section enemy-section">
+          <div class="fighter-info">
+            <span class="fighter-name enemy-name">蒋兴荣</span>
+            <div class="hp-bar">
+              <div class="hp-fill enemy-hp" id="enemy-hp-fill">
+                <span class="hp-text" id="enemy-hp-text">100 / 100</span>
+              </div>
+            </div>
+            <div class="enemy-buffs" id="enemy-buffs"></div>
+          </div>
+          <div class="fighter-avatar-wrapper" id="enemy-avatar-wrapper">
+            <img src="/images/jiangxirong.svg" alt="敌人" class="fighter-avatar" id="enemy-avatar">
+            <div class="battle-damage-number" id="enemy-damage"></div>
+            <div class="element-icon enemy-element" id="enemy-element"></div>
+          </div>
+        </div>
+
+        <!-- VS 分隔 -->
+        <div class="vs-divider">
+          <div class="vs-text">VS</div>
+          <div class="element-hint" id="element-hint">🔥>🌿>💧>⚡>🔥</div>
+          <div class="battle-log" id="battle-log">
+            <div class="log-entry">战斗开始！选择你的技能！</div>
+          </div>
+        </div>
+
+        <!-- 玩家区域 -->
+        <div class="fighter-section player-section">
+          <div class="fighter-avatar-wrapper" id="player-avatar-wrapper">
+            <div class="player-avatar">⚔️</div>
+            <div class="battle-damage-number" id="player-damage"></div>
+            <div class="element-icon player-element" id="player-element"></div>
+          </div>
+          <div class="fighter-info">
+            <span class="fighter-name player-name">你</span>
+            <div class="hp-bar">
+              <div class="hp-fill player-hp" id="player-hp-fill">
+                <span class="hp-text" id="player-hp-text">100 / 100</span>
+              </div>
+            </div>
+            <div class="player-buffs" id="player-buffs"></div>
+            <div class="energy-bar">
+              <div class="energy-fill" id="energy-fill">
+                <span class="energy-text" id="energy-text">0 / 100</span>
+              </div>
+            </div>
+            <div class="ultimate-bar">
+              <div class="ultimate-fill" id="ultimate-fill">
+                <span class="ultimate-text" id="ultimate-text">💥 0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 技能说明 -->
+      <div class="skill-info" id="skill-info">
+        <span class="skill-info-text">选择技能发起攻击！</span>
+      </div>
+
+      <!-- 战斗按钮 -->
+      <div class="battle-skills" id="battle-skills">
+        <button class="battle-skill-btn" data-skill="attack">
+          <span class="skill-emoji">👊</span>
+          <span class="skill-name">攻击</span>
+        </button>
+        <button class="battle-skill-btn element-skill fire" data-skill="fire">
+          <span class="skill-emoji">🔥</span>
+          <span class="skill-name">火球</span>
+        </button>
+        <button class="battle-skill-btn element-skill water" data-skill="water">
+          <span class="skill-emoji">💧</span>
+          <span class="skill-name">水冲</span>
+        </button>
+        <button class="battle-skill-btn element-skill thunder" data-skill="thunder">
+          <span class="skill-emoji">⚡</span>
+          <span class="skill-name">雷电</span>
+        </button>
+        <button class="battle-skill-btn element-skill wind" data-skill="wind">
+          <span class="skill-emoji">🌿</span>
+          <span class="skill-name">风刃</span>
+        </button>
+        <button class="battle-skill-btn element-skill ice" data-skill="ice">
+          <span class="skill-emoji">❄️</span>
+          <span class="skill-name">冰冻</span>
+        </button>
+        <button class="battle-skill-btn" data-skill="defend">
+          <span class="skill-emoji">🛡️</span>
+          <span class="skill-name">护盾</span>
+        </button>
+        <button class="battle-skill-btn ultimate-skill" data-skill="ultimate" id="ultimate-btn">
+          <span class="skill-emoji">💥</span>
+          <span class="skill-name">必杀</span>
+        </button>
+        <button class="battle-skill-btn restart-btn" data-skill="restart">
+          <span class="skill-emoji">🔄</span>
+          <span class="skill-name">重开</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="page-attack">
+      <span class="nav-icon">⚔️</span>
+      <span class="nav-label">攻击</span>
+    </button>
+    <button class="nav-item" data-page="page-skills">
+      <span class="nav-icon">💫</span>
+      <span class="nav-label">技能</span>
+    </button>
+    <button class="nav-item" data-page="page-shop">
+      <span class="nav-icon">🛒</span>
+      <span class="nav-label">商店</span>
+    </button>
+    <button class="nav-item" data-page="page-achievements">
+      <span class="nav-icon">🏅</span>
+      <span class="nav-label">成就</span>
+    </button>
+    <button class="nav-item" data-page="page-stats">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">统计</span>
+    </button>
+    <button class="nav-item" data-page="page-ranking">
+      <span class="nav-icon">👑</span>
+      <span class="nav-label">排行</span>
+    </button>
+    <button class="nav-item" data-page="page-battle">
+      <span class="nav-icon">⚡</span>
+      <span class="nav-label">对战</span>
+    </button>
+  </nav>
+
+  <!-- 弹窗遮罩 -->
+  <div class="modal-overlay hidden" id="modal-overlay"></div>
+
+  <!-- 成就弹窗 -->
+  <div class="popup-card hidden" id="achievement-popup">
+    <div class="popup-icon" id="popup-icon">🏆</div>
+    <div class="popup-title">成就解锁</div>
+    <div class="popup-name" id="popup-name">初次出手</div>
+    <div class="popup-reward">+10 🪙</div>
+  </div>
+
+  <!-- 购买弹窗 -->
+  <div class="popup-card hidden" id="purchase-popup">
+    <div class="popup-icon">✅</div>
+    <div class="popup-title">购买成功</div>
+    <div class="popup-name" id="purchase-name">天空之刃</div>
+  </div>
+
+  <!-- 阶段弹窗 -->
+  <div class="popup-card stage-popup hidden" id="stage-popup">
+    <div class="popup-icon">⚡</div>
+    <div class="popup-title">阶段切换</div>
+    <div class="popup-stage" id="popup-stage-num">阶段 2</div>
+    <div class="popup-text" id="popup-stage-text">你再打一个试试！</div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
